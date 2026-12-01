@@ -1,0 +1,503 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>NANA BITES — Pesan Makanan Kantin Sekolah Online</title>
+  <link rel="icon" type="image/jpeg" href="assets/images/logo.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,700;12..96,800&family=Nunito+Sans:ital,opsz,wght@0,6..12,400;0,6..12,600;0,6..12,700;1,6..12,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header" id="site-header">
+    <div class="container header-inner">
+      <a href="#beranda" class="brand-wordmark" data-nav="home" aria-label="NANA BITES Beranda">
+        <img src="assets/images/logo.jpg" alt="Logo NANA BITES" class="brand-logo">
+        <span>NANA BITES</span>
+      </a>
+
+      <nav class="main-nav" id="main-nav" aria-label="Navigasi Utama">
+        <button type="button" class="nav-link is-active" data-nav="home">Beranda</button>
+        <button type="button" class="nav-link" data-nav="menu">Menu</button>
+        <button type="button" class="nav-link nav-cart-link" data-nav="cart">
+          <span>Keranjang</span>
+          <span class="nav-badge" id="nav-cart-badge" aria-live="polite">0</span>
+        </button>
+        <button type="button" class="nav-link" data-nav="admin">Admin</button>
+      </nav>
+
+      <div class="header-mobile-actions">
+        <button type="button" class="mobile-cart-btn" data-nav="cart" aria-label="Buka Keranjang">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <circle cx="9" cy="20" r="1.5"/>
+            <circle cx="17" cy="20" r="1.5"/>
+            <path d="M3 4h2l2.4 11.2a1.5 1.5 0 0 0 1.5 1.2h8.8a1.5 1.5 0 0 0 1.4-1.1L21 8H6.2"/>
+          </svg>
+          <span class="nav-badge" id="mobile-cart-badge">0</span>
+        </button>
+        <button type="button" class="mobile-menu-toggle" id="mobile-menu-toggle" aria-expanded="false" aria-controls="main-nav" aria-label="Buka Menu Navigasi">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"/>
+            <line x1="4" y1="12" x2="20" y2="12"/>
+            <line x1="4" y1="17" x2="20" y2="17"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="app-main">
+    <!-- HALAMAN UTAMA: BERANDA & MENU -->
+    <section id="view-home" class="app-view is-active" aria-labelledby="hero-heading">
+      <div class="hero-band">
+        <div class="container hero-grid">
+          <div class="hero-copy">
+            <h1 id="hero-heading">Lapar di Sekolah? Pesan Aja di NANA BITES!</h1>
+            <p class="hero-desc">
+              Pilih makanan, minuman, dan camilan favoritmu langsung dari kelas. Pesanan dicatat rapi dan siap diambil saat jam istirahat tanpa harus mengantre panjang di kantin.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn btn-primary btn-lg" id="hero-see-menu-btn">
+                <span>Lihat Menu</span>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="12" y1="5" x2="12" y2="19"/>
+                  <polyline points="19 12 12 19 5 12"/>
+                </svg>
+              </button>
+              <button type="button" class="btn btn-outline btn-lg" data-nav="cart">
+                <span>Buka Keranjang</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-showcase" id="hero-showcase" aria-label="Pilihan Populer Kantin">
+            <!-- Diisi dinamis oleh script.js dari data menu -->
+          </div>
+        </div>
+      </div>
+
+      <section class="menu-section" id="menu-section" aria-labelledby="menu-heading">
+        <div class="container">
+          <div class="menu-header">
+            <div class="menu-title-group">
+              <h2 id="menu-heading">Daftar Menu Kantin</h2>
+              <p class="menu-count" id="menu-result-info">Menampilkan 13 menu</p>
+            </div>
+
+            <div class="search-box">
+              <svg class="icon search-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="11" cy="11" r="7"/>
+                <line x1="16.5" y1="16.5" x2="21" y2="21"/>
+              </svg>
+              <input
+                type="search"
+                id="search-input"
+                class="search-input"
+                placeholder="Cari ramen, gyoza, atau minuman..."
+                aria-label="Cari menu ramen, minuman, atau camilan"
+                autocomplete="off"
+              >
+              <button type="button" class="search-clear-btn" id="clear-search-btn" aria-label="Hapus kata pencarian" hidden>
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+          </div>
+
+          <div class="category-bar" role="tablist" aria-label="Kategori Menu">
+            <button type="button" class="category-pill is-active" role="tab" aria-selected="true" data-category="Semua">Semua</button>
+            <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="Makanan">Makanan</button>
+            <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="Minuman">Minuman</button>
+            <button type="button" class="category-pill" role="tab" aria-selected="false" data-category="Camilan">Camilan</button>
+          </div>
+
+          <div class="menu-grid" id="menu-grid" aria-live="polite">
+            <!-- Kartu menu di-render oleh script.js -->
+          </div>
+
+          <div class="empty-state" id="menu-empty-state" hidden>
+            <svg class="empty-illustration" viewBox="0 0 180 140" fill="none" aria-hidden="true">
+              <circle cx="84" cy="68" r="42" fill="#E9F5EC" stroke="#2D6A4F" stroke-width="3"/>
+              <circle cx="84" cy="68" r="28" fill="#FAF7F0" stroke="#74C69D" stroke-width="2.5" stroke-dasharray="5 4"/>
+              <line x1="115" y1="98" x2="146" y2="128" stroke="#1B4332" stroke-width="7" stroke-linecap="round"/>
+              <line x1="72" y1="62" x2="96" y2="74" stroke="#465D52" stroke-width="2.5" stroke-linecap="round"/>
+              <line x1="96" y1="62" x2="72" y2="74" stroke="#465D52" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+            <h3>Menu tidak ditemukan</h3>
+            <p>Coba kata kunci lain atau pilih kategori semua menu.</p>
+            <button type="button" class="btn btn-primary" id="reset-filter-btn">Tampilkan Semua Menu</button>
+          </div>
+        </div>
+      </section>
+    </section>
+
+    <!-- HALAMAN KERANJANG -->
+    <section id="view-cart" class="app-view" aria-labelledby="cart-heading" hidden>
+      <div class="container page-container">
+        <div class="page-top-bar">
+          <div>
+            <h1 id="cart-heading">Keranjang Pesanan</h1>
+            <p class="page-subtitle">Periksa kembali pesananmu sebelum mengirim ke penjual kantin.</p>
+          </div>
+          <div class="page-top-actions">
+            <button type="button" class="btn btn-outline" data-nav="menu">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+              <span>Tambah Menu Lain</span>
+            </button>
+            <button type="button" class="btn btn-danger-ghost" id="clear-cart-btn" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <polyline points="3 6 5 6 21 6"/>
+                <path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/>
+                <path d="M10 11v6"/>
+                <path d="M14 11v6"/>
+                <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/>
+              </svg>
+              <span>Kosongkan Keranjang</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="empty-state cart-empty-state" id="cart-empty-state" hidden>
+          <svg class="empty-illustration" viewBox="0 0 200 150" fill="none" aria-hidden="true">
+            <ellipse cx="100" cy="126" rx="68" ry="10" fill="#E6DFCE"/>
+            <path d="M44 62H156L144 114C142 120 137 124 130 124H70C63 124 58 120 56 114L44 62Z" fill="#FFFFFF" stroke="#1B4332" stroke-width="3.5" stroke-linejoin="round"/>
+            <rect x="36" y="50" width="128" height="14" rx="7" fill="#D8F3DC" stroke="#1B4332" stroke-width="3"/>
+            <path d="M74 50C74 34 86 24 100 24C114 24 126 34 126 50" stroke="#2D6A4F" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="86" cy="88" r="3" fill="#465D52"/>
+            <circle cx="114" cy="88" r="3" fill="#465D52"/>
+            <path d="M90 100C94 96 106 96 110 100" stroke="#465D52" stroke-width="2.5" stroke-linecap="round"/>
+          </svg>
+          <h2>Keranjang kamu masih kosong</h2>
+          <p>Belum ada makanan atau minuman yang dipilih. Yuk pilih menu favoritmu sekarang!</p>
+          <button type="button" class="btn btn-primary btn-lg" data-nav="menu">Lihat Menu</button>
+        </div>
+
+        <div class="cart-layout" id="cart-filled-layout">
+          <div class="cart-items-list" id="cart-items-list">
+            <!-- Item keranjang di-render oleh script.js -->
+          </div>
+
+          <aside class="cart-summary-card" aria-label="Ringkasan Pembayaran">
+            <h2>Ringkasan Pesanan</h2>
+            <div class="summary-rows">
+              <div class="summary-row">
+                <span>Jumlah Seluruh Item</span>
+                <strong id="cart-total-items" class="tabular-num">0 item</strong>
+              </div>
+              <div class="summary-row">
+                <span>Metode Pemesanan</span>
+                <strong>WhatsApp Kantin</strong>
+              </div>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total-row">
+              <span>Total Pembayaran</span>
+              <strong id="cart-total-price" class="tabular-num">Rp0</strong>
+            </div>
+
+            <div class="cart-unavailable-alert" id="cart-unavailable-alert" hidden>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"/>
+                <line x1="12" y1="8" x2="12" y2="12"/>
+                <line x1="12" y1="16" x2="12.01" y2="16"/>
+              </svg>
+              <span>Ada menu yang stoknya sudah habis di keranjang. Hapus menu tersebut untuk melanjutkan pemesanan.</span>
+            </div>
+
+            <button type="button" class="btn btn-primary btn-lg btn-block" id="checkout-btn" disabled>
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/>
+              </svg>
+              <span>Pesan Sekarang</span>
+            </button>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- HALAMAN ADMIN / PENJUAL -->
+    <section id="view-admin" class="app-view" aria-labelledby="admin-heading" hidden>
+      <div class="container page-container">
+        <!-- Login Card -->
+        <div class="admin-login-wrap" id="admin-login-wrap">
+          <div class="admin-login-card">
+            <h1 id="admin-heading">Login Admin NANA BITES</h1>
+            <p class="page-subtitle">Masuk untuk mengelola daftar menu, status stok, dan nomor WhatsApp penjual.</p>
+
+            <form id="admin-login-form" class="stacked-form" novalidate>
+              <div class="form-field">
+                <label for="admin-username">Username</label>
+                <input type="text" id="admin-username" name="username" placeholder="Masukkan username" autocomplete="username" required>
+              </div>
+              <div class="form-field">
+                <label for="admin-password">Password</label>
+                <input type="password" id="admin-password" name="password" placeholder="Masukkan password" autocomplete="current-password" required>
+              </div>
+              <p class="form-error" id="admin-login-error" role="alert" hidden></p>
+              <button type="submit" class="btn btn-primary btn-lg btn-block">Masuk ke Dashboard</button>
+            </form>
+
+            <div class="login-hint-box">
+              <span>Akun demo penjual: <strong>admin</strong> / <strong>kantinku123</strong></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Admin Panel -->
+        <div class="admin-panel" id="admin-panel" hidden>
+          <div class="page-top-bar">
+            <div>
+              <h1>Dashboard Penjual NANA BITES</h1>
+              <p class="page-subtitle">Kelola menu, ketersediaan stok, dan pengaturan WhatsApp penerima pesanan.</p>
+            </div>
+            <div class="page-top-actions">
+              <button type="button" class="btn btn-outline" data-nav="home">Lihat Halaman Siswa</button>
+              <button type="button" class="btn btn-danger-ghost" id="admin-logout-btn">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/>
+                  <polyline points="16 17 21 12 16 7"/>
+                  <line x1="21" y1="12" x2="9" y2="12"/>
+                </svg>
+                <span>Keluar</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Stats Dashboard -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <span class="stat-label">Total Menu</span>
+              <strong class="stat-value tabular-num" id="stat-total-menu">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Menu Tersedia</span>
+              <strong class="stat-value stat-value-green tabular-num" id="stat-available-menu">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Menu Habis</span>
+              <strong class="stat-value stat-value-warn tabular-num" id="stat-soldout-menu">0</strong>
+            </div>
+            <div class="stat-card">
+              <span class="stat-label">Jumlah Pesanan</span>
+              <strong class="stat-value tabular-num" id="stat-total-orders">0</strong>
+            </div>
+          </div>
+
+          <div class="admin-grid">
+            <!-- Kolom Kiri: Form Tambah/Edit Menu & Pengaturan WA -->
+            <div class="admin-left-col">
+              <div class="panel-card" id="menu-form-card">
+                <h2 id="menu-form-title">Tambah Menu Baru</h2>
+                <form id="admin-menu-form" class="stacked-form" novalidate>
+                  <input type="hidden" id="edit-menu-id" value="">
+
+                  <div class="form-field">
+                    <label for="menu-name-input">Nama Menu</label>
+                    <input type="text" id="menu-name-input" placeholder="Contoh: Ramen Shoyu Spesial" required>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div class="form-field">
+                      <label for="menu-price-input">Harga (Rp)</label>
+                      <input type="number" id="menu-price-input" min="500" step="500" placeholder="15000" required>
+                    </div>
+                    <div class="form-field">
+                      <label for="menu-category-input">Kategori</label>
+                      <select id="menu-category-input" required>
+                        <option value="Makanan">Makanan</option>
+                        <option value="Minuman">Minuman</option>
+                        <option value="Camilan">Camilan</option>
+                      </select>
+                    </div>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="menu-status-input">Status Ketersediaan</label>
+                    <select id="menu-status-input" required>
+                      <option value="available">Tersedia</option>
+                      <option value="soldout">Habis</option>
+                    </select>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="menu-desc-input">Deskripsi Singkat</label>
+                    <textarea id="menu-desc-input" rows="3" placeholder="Jelaskan isi atau cita rasa menu secara singkat..." required></textarea>
+                  </div>
+
+                  <div class="form-field">
+                    <label for="menu-image-input">Upload Gambar Menu</label>
+                    <div class="upload-box">
+                      <div class="upload-preview-wrap" id="upload-preview-wrap">
+                        <img id="menu-image-preview" src="assets/images/ramen-shoyu.jpg" alt="Preview gambar menu">
+                      </div>
+                      <div class="upload-controls">
+                        <input type="file" id="menu-image-input" accept="image/*" class="file-input-hidden">
+                        <label for="menu-image-input" class="btn btn-outline btn-sm">
+                          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                            <polyline points="17 8 12 3 7 8"/>
+                            <line x1="12" y1="3" x2="12" y2="15"/>
+                          </svg>
+                          <span>Pilih Gambar</span>
+                        </label>
+                        <button type="button" class="btn btn-ghost btn-sm" id="reset-image-btn">Gunakan Default</button>
+                        <p class="upload-hint" id="upload-filename">Format JPG, PNG, WebP, atau SVG</p>
+                      </div>
+                    </div>
+                  </div>
+
+                  <p class="form-error" id="admin-menu-error" role="alert" hidden></p>
+
+                  <div class="form-actions">
+                    <button type="submit" class="btn btn-primary btn-block" id="save-menu-btn">Simpan Menu</button>
+                    <button type="button" class="btn btn-outline btn-block" id="cancel-edit-btn" hidden>Batal Edit</button>
+                  </div>
+                </form>
+              </div>
+
+              <div class="panel-card">
+                <h2>Pengaturan WhatsApp Penjual</h2>
+                <p class="panel-desc">Pesanan siswa dari keranjang akan dikirim otomatis ke nomor ini.</p>
+                <form id="wa-settings-form" class="stacked-form" novalidate>
+                  <div class="form-field">
+                    <label for="wa-number-input">Nomor WhatsApp Penjual</label>
+                    <input type="tel" id="wa-number-input" placeholder="Contoh: 081234567890 atau 6281234567890" required>
+                    <p class="field-hint">Format 08... otomatis diubah menjadi 628... untuk link wa.me.</p>
+                  </div>
+                  <p class="form-error" id="wa-settings-error" role="alert" hidden></p>
+                  <button type="submit" class="btn btn-primary btn-block">Simpan Nomor WhatsApp</button>
+                </form>
+              </div>
+            </div>
+
+            <!-- Kolom Kanan: Daftar Kelola Menu & Riwayat Pesanan -->
+            <div class="admin-right-col">
+              <div class="panel-card">
+                <div class="panel-header-inline">
+                  <h2>Kelola Daftar Menu</h2>
+                  <div class="admin-filter-controls">
+                    <input type="search" id="admin-search-input" class="input-sm" placeholder="Cari menu..." aria-label="Cari menu di admin">
+                    <select id="admin-category-filter" class="input-sm" aria-label="Filter kategori di admin">
+                      <option value="Semua">Semua</option>
+                      <option value="Makanan">Makanan</option>
+                      <option value="Minuman">Minuman</option>
+                      <option value="Camilan">Camilan</option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="admin-menu-list" id="admin-menu-list">
+                  <!-- Item kelola menu di-render oleh script.js -->
+                </div>
+              </div>
+
+              <div class="panel-card">
+                <div class="panel-header-inline">
+                  <h2>Riwayat Pesanan Masuk</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" id="clear-orders-btn">Hapus Riwayat</button>
+                </div>
+                <div class="admin-orders-list" id="admin-orders-list">
+                  <!-- Daftar pesanan di-render oleh script.js -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/images/logo.jpg" alt="Logo NANA BITES" class="footer-logo">
+        <span>NANA BITES</span>
+      </div>
+      <p class="footer-note">Layanan pemesanan makanan kantin sekolah online.</p>
+    </div>
+  </footer>
+
+  <!-- MODAL CHECKOUT WHATSAPP -->
+  <div class="modal-backdrop" id="checkout-modal" role="dialog" aria-modal="true" aria-labelledby="checkout-modal-title" hidden>
+    <div class="modal-card modal-checkout">
+      <div class="modal-header">
+        <h2 id="checkout-modal-title">Konfirmasi Pesanan WhatsApp</h2>
+        <button type="button" class="modal-close-btn" id="close-checkout-modal" aria-label="Tutup jendela konfirmasi">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+            <line x1="18" y1="6" x2="6" y2="18"/>
+            <line x1="6" y1="6" x2="18" y2="18"/>
+          </svg>
+        </button>
+      </div>
+
+      <div id="checkout-form-step">
+        <form id="checkout-form" class="stacked-form" novalidate>
+          <div class="form-field">
+            <label for="buyer-name-input">Nama Pemesan</label>
+            <input type="text" id="buyer-name-input" placeholder="Contoh: Raka Pratama (XI IPA 1)" required autocomplete="name">
+            <p class="form-error" id="buyer-name-error" role="alert" hidden></p>
+          </div>
+
+          <div class="form-field">
+            <label>Pratinjau Pesan WhatsApp</label>
+            <pre class="wa-preview-box" id="wa-message-preview"></pre>
+          </div>
+
+          <div class="modal-actions">
+            <button type="button" class="btn btn-outline" id="cancel-checkout-btn">Batal</button>
+            <button type="submit" class="btn btn-primary" id="send-wa-btn">
+              <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+                <line x1="22" y1="2" x2="11" y2="13"/>
+                <polygon points="22 2 15 22 11 13 2 9 22 2"/>
+              </svg>
+              <span>Kirim ke WhatsApp</span>
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <div id="checkout-success-step" hidden>
+        <div class="checkout-success-box">
+          <div class="success-icon-circle" aria-hidden="true">
+            <svg class="icon" viewBox="0 0 24 24">
+              <polyline points="20 6 9 17 4 12"/>
+            </svg>
+          </div>
+          <h3>Pesanan Siap Dikirim</h3>
+          <p>WhatsApp akan terbuka otomatis. Jika tidak terbuka, klik tombol di bawah untuk mengirim pesan pesananmu.</p>
+          <div class="success-links">
+            <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-block" id="wa-direct-link">Buka WhatsApp Sekarang</a>
+            <button type="button" class="btn btn-outline btn-block" id="copy-wa-msg-btn">Salin Teks Pesanan</button>
+            <button type="button" class="btn btn-ghost btn-block" id="finish-order-clear-btn">Kosongkan Keranjang &amp; Selesai</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MODAL KONFIRMASI HAPUS -->
+  <div class="modal-backdrop" id="confirm-modal" role="dialog" aria-modal="true" aria-labelledby="confirm-modal-title" hidden>
+    <div class="modal-card modal-confirm">
+      <h2 id="confirm-modal-title">Konfirmasi</h2>
+      <p id="confirm-modal-message">Apakah kamu yakin ingin melanjutkan tindakan ini?</p>
+      <div class="modal-actions">
+        <button type="button" class="btn btn-outline" id="confirm-cancel-btn">Batal</button>
+        <button type="button" class="btn btn-danger" id="confirm-ok-btn">Ya, Hapus</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST NOTIFICATION -->
+  <div class="toast-container" id="toast-container" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
